@@ -1,0 +1,12 @@
+# school-result-portal/.gitignore
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+.vscode/
+.idea/
+coverage/
+*.bak
