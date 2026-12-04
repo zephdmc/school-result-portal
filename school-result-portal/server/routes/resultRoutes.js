@@ -16,7 +16,10 @@ const upload = multer({
 });
 
 
-
+const {
+    checkPublicResult,
+    downloadPublicResult,
+  } = require('../controllers/publicResultController');
 const {
   batchSave, submitBatch, listByStatus,
   approve, reject, publish, myResults,
@@ -45,6 +48,9 @@ const { downloadReportCard, downloadBatchZip } = require('../controllers/reportC
 const { parentViewResults } = require('../controllers/resultController');  
 const { audit } = require('../middleware/audit');
 const router = express.Router();
+// Public result checker — no portal login required
+router.post('/public-check', checkPublicResult);
+router.post('/public-download', downloadPublicResult);
 
 router.use(protect);
 

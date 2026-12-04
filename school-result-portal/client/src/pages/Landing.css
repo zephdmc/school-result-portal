@@ -1468,4 +1468,17 @@ html {
       transform: none;
     }
   }
+  .portal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
   
+  @media (max-width: 768px) {
+    .portal-actions {
+      justify-content: flex-start;
+      width: 100%;
+    }
+  }

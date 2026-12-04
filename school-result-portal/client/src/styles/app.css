@@ -6769,3 +6769,96 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; }
     }
   }
   
+/* Mobile registration buttons */
+.admin-mobile-register-actions {
+    display: none;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  
+  .admin-mobile-bulk-register-btn {
+    background: #0a1b41;
+    color: #fff;
+  }
+  
+  .admin-mobile-register-btn {
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  
+  /* Registration modal tabs */
+  .admin-register-modal-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 12px 18px;
+    border-bottom: 1px solid #e5eaf1;
+  }
+  
+  .admin-register-modal-tab {
+    flex: 1;
+    padding: 11px 10px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    background: #fff;
+    color: #34425a;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .admin-register-modal-tab.active {
+    background: #0a1b41;
+    color: #fff;
+    border-color: #0a1b41;
+  }
+  
+  .admin-register-modal-footer {
+    padding: 14px 18px;
+    border-top: 1px solid #e5eaf1;
+  }
+  
+  .admin-register-modal-return {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    background: #fff;
+    color: #34425a;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  /* Mobile layout */
+  @media (max-width: 767px) {
+    .admin-mobile-register-actions {
+      display: flex;
+      width: 100%;
+    }
+  
+    .admin-users-header {
+      flex-wrap: wrap;
+    }
+  
+    .admin-users-header h3 {
+      width: 100%;
+    }
+  
+    .admin-users-layout .admin-registration-column {
+      display: none;
+    }
+  
+    .admin-users-layout {
+      display: block;
+    }
+  
+    .admin-register-modal {
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+  
+    .admin-register-modal-body {
+      overflow-x: hidden;
+    }
+  }
+  

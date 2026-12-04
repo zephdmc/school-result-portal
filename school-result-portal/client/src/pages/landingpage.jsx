@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { appConfig } from '../config/appConfig';
 import './Landing.css';
-
+import PublicResultChecker from '../components/PublicResultChecker';
 const school = {
   name: appConfig.schoolName || 'Your School Name',
   short: appConfig.shortName || 'YSN',
@@ -423,9 +423,13 @@ const Landing = () => {
               </p>
             </div>
 
-            <Link to="/login" className="button button-light">
-              Sign in to portal <Icon name="arrow" size={18} />
-            </Link>
+            <div className="portal-actions">
+  <PublicResultChecker />
+
+  <Link to="/login" className="button button-light">
+    Sign in to portal <Icon name="arrow" size={18} />
+  </Link>
+</div>
           </div>
         </section>
 

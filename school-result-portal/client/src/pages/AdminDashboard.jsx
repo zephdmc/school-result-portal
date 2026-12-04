@@ -139,8 +139,9 @@ function SubjectsTab() {
         </section>
       </div>
     );
-  }
-  function UsersTab() {
+}
+  
+function UsersTab() {
     const [refreshKey, setRefreshKey] = useState(0);
   
     const refreshUsers = () => {
@@ -150,19 +151,50 @@ function SubjectsTab() {
     return (
       <div className="admin-users-content">
         <div className="grid-2col admin-users-layout">
-          <section className="admin-register-desktop">
-            <RegisterUserForm onCreated={refreshUsers} />
+  
+          <section className="admin-registration-column">
+  
+            <div className="admin-register-desktop">
+              <RegisterUserForm onCreated={refreshUsers} />
+            </div>
+  
+            <div className="admin-bulk-register-desktop">
+              <BulkUserImport onImported={refreshUsers} />
+            </div>
+  
           </section>
   
           <section className="admin-user-list-section">
             <UserList key={refreshKey} />
           </section>
-        </div>
   
-        <BulkUserImport onImported={refreshUsers} />
+        </div>
       </div>
     );
   }
+//   function UsersTab() {
+//     const [refreshKey, setRefreshKey] = useState(0);
+  
+//     const refreshUsers = () => {
+//       setRefreshKey((current) => current + 1);
+//     };
+  
+//     return (
+//       <div className="admin-users-content">
+//         <div className="grid-2col admin-users-layout">
+//           <section className="admin-register-desktop">
+//             <RegisterUserForm onCreated={refreshUsers} />
+//           </section>
+  
+//           <section className="admin-user-list-section">
+//             <UserList key={refreshKey} />
+//           </section>
+//         </div>
+  
+//         <BulkUserImport onImported={refreshUsers} />
+//       </div>
+//     );
+//   }
 
 const AdminDashboard = () => {
   const [tab, setTab] = useState('users');
@@ -187,7 +219,7 @@ const AdminDashboard = () => {
           </button>
         ))}
       </nav>
-{/* 
+
       {tab === 'users' && (
   <div className="grid-2col admin-users-layout">
     <section className="admin-register-desktop">
@@ -198,9 +230,7 @@ const AdminDashboard = () => {
       <UserList />
     </section>
   </div>
-)} */}
-          
-          {tab === 'users' && <UsersTab />}
+)}
 
       {tab === 'subjects' && <SubjectsTab />}
       {tab === 'assignments' && <AssignmentsTab />}
