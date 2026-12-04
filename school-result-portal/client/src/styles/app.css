@@ -6404,3 +6404,368 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; }
     }
   }
   
+/* ==========================================
+   BULK USER IMPORT
+========================================== */
+
+.admin-users-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+  }
+  
+  .bulk-user-import {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e5eaf0;
+    background: #fff;
+  }
+  
+  .bulk-import-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  
+  .bulk-import-heading h2 {
+    margin: 0 0 7px;
+    color: #0a1b41;
+    font-size: 19px;
+  }
+  
+  .bulk-import-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  
+  .bulk-import-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    color: #0a1b41;
+    background: #f0f4f9;
+    border-radius: 10px;
+  }
+  
+  .bulk-import-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+  
+  .bulk-import-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  
+  .bulk-import-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    background: #f8fafc;
+    border: 1px solid #edf0f4;
+    border-radius: 8px;
+  }
+  
+  .bulk-import-step > span {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    color: #fff;
+    background: #0a1b41;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  
+  .bulk-import-step strong,
+  .bulk-import-step small {
+    display: block;
+  }
+  
+  .bulk-import-step strong {
+    color: #172554;
+    font-size: 12px;
+  }
+  
+  .bulk-import-step small {
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  
+  .bulk-import-controls {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  
+  .bulk-import-controls .form-group {
+    flex: 1;
+    min-width: 180px;
+    margin: 0;
+  }
+  
+  .bulk-import-controls label,
+  .bulk-import-upload > label {
+    display: block;
+    margin-bottom: 7px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  
+  .bulk-import-controls select,
+  .bulk-import-upload input[type="file"] {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid #dbe2ea;
+    border-radius: 6px;
+    background: #fff;
+    color: #334155;
+    font: inherit;
+    font-size: 13px;
+  }
+  
+  .bulk-import-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    background: #fafbfd;
+  }
+  
+  .bulk-import-upload > label {
+    margin: 0;
+  }
+  
+  .bulk-import-upload input[type="file"] {
+    max-width: 100%;
+  }
+  
+  .bulk-import-file-name {
+    margin: 0;
+    color: #475569;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  
+  .bulk-import-preview,
+  .bulk-import-result {
+    margin-top: 25px;
+  }
+  
+  .bulk-import-preview h3,
+  .bulk-import-result h3 {
+    margin: 0 0 15px;
+    color: #0a1b41;
+    font-size: 16px;
+  }
+  
+  .bulk-import-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  
+  .bulk-import-stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px;
+    border: 1px solid #e5eaf0;
+    border-radius: 7px;
+    background: #f8fafc;
+  }
+  
+  .bulk-import-stats strong {
+    color: #0a1b41;
+    font-size: 23px;
+  }
+  
+  .bulk-import-stats span {
+    color: #64748b;
+    font-size: 11px;
+  }
+  
+  .bulk-import-stats .is-valid strong {
+    color: #15803d;
+  }
+  
+  .bulk-import-stats .is-invalid strong {
+    color: #b91c1c;
+  }
+  
+  .bulk-import-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e5eaf0;
+    border-radius: 7px;
+  }
+  
+  .bulk-import-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  
+  .bulk-import-table th,
+  .bulk-import-table td {
+    padding: 11px 12px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #edf0f4;
+  }
+  
+  .bulk-import-table th {
+    color: #334155;
+    background: #f8fafc;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  
+  .bulk-import-table td {
+    color: #475569;
+  }
+  
+  .bulk-import-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  
+  .bulk-row-valid {
+    color: #15803d;
+    font-weight: 700;
+  }
+  
+  .bulk-row-invalid {
+    color: #b91c1c;
+    line-height: 1.5;
+  }
+  
+  .bulk-import-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  
+  .bulk-import-actions p {
+    margin: 0;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  
+  .bulk-import-result {
+    padding-top: 18px;
+    border-top: 1px solid #e5eaf0;
+  }
+  
+  .bulk-import-credentials {
+    padding: 16px;
+    border: 1px solid #dbe2ea;
+    border-radius: 7px;
+    background: #f8fafc;
+  }
+  
+  .bulk-import-credentials strong {
+    color: #0a1b41;
+    font-size: 13px;
+  }
+  
+  .bulk-import-credentials p {
+    margin: 7px 0 13px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  
+  .bulk-import-skipped {
+    margin-top: 18px;
+  }
+  
+  .bulk-import-skipped h4 {
+    color: #334155;
+    font-size: 13px;
+  }
+  
+  .bulk-import-skipped ul {
+    padding-left: 20px;
+    color: #b91c1c;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  
+  @media (max-width: 700px) {
+    .bulk-user-import {
+      padding: 16px;
+    }
+  
+    .bulk-import-steps {
+      grid-template-columns: 1fr;
+    }
+  
+    .bulk-import-step {
+      align-items: center;
+    }
+  
+    .bulk-import-controls {
+      align-items: stretch;
+      flex-direction: column;
+    }
+  
+    .bulk-import-controls .form-group {
+      width: 100%;
+    }
+  
+    .bulk-import-controls .btn {
+      width: 100%;
+    }
+  
+    .bulk-import-stats {
+      gap: 7px;
+    }
+  
+    .bulk-import-stats > div {
+      padding: 10px;
+    }
+  
+    .bulk-import-stats strong {
+      font-size: 19px;
+    }
+  
+    .bulk-import-stats span {
+      font-size: 10px;
+    }
+  
+    .bulk-import-actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+  
+    .bulk-import-actions .btn {
+      width: 100%;
+    }
+  }
+  

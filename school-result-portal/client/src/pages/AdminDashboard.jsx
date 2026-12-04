@@ -14,6 +14,7 @@ import RunPromotionPanel from '../components/admin/RunPromotionPanel';
 import ReportsPanel from '../components/admin/ReportsPanel';
 import AuditLogPanel from '../components/admin/AuditLogPanel';
 import SmsSettingsPanel from '../components/admin/SmsSettingsPanel';
+import BulkUserImport from '../components/admin/BulkUserImport';
 const TABS = [
   { key: 'users', label: 'Users', icon: 'users' },
   { key: 'subjects', label: 'Subjects', icon: 'book' },
@@ -139,7 +140,29 @@ function SubjectsTab() {
       </div>
     );
   }
+  function UsersTab() {
+    const [refreshKey, setRefreshKey] = useState(0);
   
+    const refreshUsers = () => {
+      setRefreshKey((current) => current + 1);
+    };
+  
+    return (
+      <div className="admin-users-content">
+        <div className="grid-2col admin-users-layout">
+          <section className="admin-register-desktop">
+            <RegisterUserForm onCreated={refreshUsers} />
+          </section>
+  
+          <section className="admin-user-list-section">
+            <UserList key={refreshKey} />
+          </section>
+        </div>
+  
+        <BulkUserImport onImported={refreshUsers} />
+      </div>
+    );
+  }
 
 const AdminDashboard = () => {
   const [tab, setTab] = useState('users');
@@ -164,7 +187,7 @@ const AdminDashboard = () => {
           </button>
         ))}
       </nav>
-
+{/* 
       {tab === 'users' && (
   <div className="grid-2col admin-users-layout">
     <section className="admin-register-desktop">
@@ -175,7 +198,9 @@ const AdminDashboard = () => {
       <UserList />
     </section>
   </div>
-)}
+)} */}
+          
+          {tab === 'users' && <UsersTab />}
 
       {tab === 'subjects' && <SubjectsTab />}
       {tab === 'assignments' && <AssignmentsTab />}

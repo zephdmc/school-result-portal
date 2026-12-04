@@ -1,7 +1,11 @@
+
 const express = require('express');
+
 const {
-    getMyContact, updateMyContact, setUserContact,
-  } = require('../controllers/contactController');
+  getMyContact,
+  updateMyContact,
+  setUserContact,
+} = require('../controllers/contactController');
 
 const {
   registerUser,
@@ -9,48 +13,96 @@ const {
   toggleActive,
   adminResetPassword,
   setLinkedStudents,
-  myChildren, smsTest
+  myChildren,
+  smsTest,
 } = require('../controllers/userController');
 
+const {
+  downloadUserTemplate,
+  previewUserImport,
+  commitUserImport,
+} = require('../controllers/bulkUserImportController');
+
+const {
+  downloadTemplate,
+  previewImport,
+  commitImport,
+} = require('../controllers/bulkImportController');
 
 const { protect, authorize } = require('../middleware/auth');
 const { passwordLimiter } = require('../middleware/rateLimiter');
 const { audit } = require('../middleware/audit');
 const { getAuditLog } = require('../controllers/auditController');
-const { downloadTemplate } = require('../controllers/bulkImportController')
+
 const multer = require('multer');
+
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
+  limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
     const ok = [
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
       'application/vnd.ms-excel',
-      'application/octet-stream', // some browsers send this for .xlsx
+      'application/octet-stream',
     ].includes(file.mimetype);
-    if (!ok) return cb(new Error('Only .xlsx files are accepted'));
+
+    if (!ok) {
+      return cb(new Error('Only .xlsx files are accepted'));
+    }
+
     cb(null, true);
   },
 });
 
-const {
-   previewImport, commitImport,
-} = require('../controllers/bulkImportController');
 const router = express.Router();
 
-// Parent self-service (before the admin gate)
+// Parent self-service
 router.get('/my-children', protect, authorize('parent'), myChildren);
 
-// Only authenticated administrators can access these routes
+// Only authenticated administrators can access the routes below
 router.use(protect, authorize('admin'));
 
-// Audit log
+// ==========================================
+// BULK USER IMPORT
+// ==========================================
+
+router.get('/bulk-import/template', downloadUserTemplate);
+
+router.post(
+  '/bulk-import/preview',
+  upload.single('file'),
+  previewUserImport
+);
+
+router.post(
+  '/bulk-import/commit',
+  audit('user.bulk_import', 'User'),
+  upload.single('file'),
+  commitUserImport
+);
+
+// ==========================================
+// AUDIT LOG
+// ==========================================
+
 router.get('/audit-log', getAuditLog);
 
+// ==========================================
+// USER MANAGEMENT
+// ==========================================
+
 router.post('/', audit('user.create', 'User'), registerUser);
+
 router.get('/', listUsers);
-router.put('/:id/contact', audit('user.update_contact', 'User'), setUserContact);
+
+router.put(
+  '/:id/contact',
+  audit('user.update_contact', 'User'),
+  setUserContact
+);
+
 router.post('/sms-test', smsTest);
+
 router.patch(
   '/:id/toggle-active',
   audit('user.toggle_active', 'User'),
@@ -69,10 +121,35 @@ router.put(
   audit('user.link_students', 'User'),
   setLinkedStudents
 );
-router.get('/import-template', authorize('teacher', 'admin'), downloadTemplate);
-router.post('/import-preview', authorize('teacher', 'admin'), upload.single('file'), previewImport);
-router.post('/import-commit', authorize('teacher', 'admin'), upload.single('file'), commitImport);
-// self-service (any authenticated role)
+
+// ==========================================
+// EXISTING RESULT BULK IMPORT
+// ==========================================
+
+router.get(
+  '/import-template',
+  authorize('teacher', 'admin'),
+  downloadTemplate
+);
+
+router.post(
+  '/import-preview',
+  authorize('teacher', 'admin'),
+  upload.single('file'),
+  previewImport
+);
+
+router.post(
+  '/import-commit',
+  authorize('teacher', 'admin'),
+  upload.single('file'),
+  commitImport
+);
+
+// ==========================================
+// SELF-SERVICE CONTACT
+// ==========================================
+
 router.get('/me/contact', protect, getMyContact);
 router.put('/me/contact', protect, updateMyContact);
 
